@@ -34,7 +34,12 @@ wall_side = 2.5;          // mm - side wall thickness
 wall_back = 2.0;          // mm - back panel thickness
 
 // --- Watch Pocket (Internal Cavity) ---
-pocket_clearance = 0.5;   // mm - clearance around watch
+// IMPORTANT: Adjust clearance based on your manufacturing method!
+// - SLA Resin: 0.3-0.4mm
+// - FDM (well-tuned): 0.5mm
+// - FDM (typical): 0.6-0.8mm
+// - CNC Aluminum: 0.2-0.3mm
+pocket_clearance = 0.5;   // mm - clearance around watch (MEASURE YOUR WATCH FIRST!)
 pocket_height = watch_height + (pocket_clearance * 2);
 pocket_width = watch_width + (pocket_clearance * 2);
 pocket_depth = watch_depth + 1.0;  // Extra for gasket
@@ -68,6 +73,26 @@ charging_diameter = 32.0; // mm - magnetic charger diameter
 // --- Manufacturing Settings ---
 $fn = 64;                 // Circle resolution (higher = smoother)
 tolerance = 0.2;          // mm - general tolerance for fits
+
+// --- SAFETY CHECKS (will show warnings in console) ---
+// Verify dimensions before printing!
+echo("=== REPOD DIMENSION VERIFICATION ===");
+echo(str("Case size: ", case_width, " x ", case_height, " x ", case_depth, " mm"));
+echo(str("Watch pocket: ", pocket_width, " x ", pocket_height, " x ", pocket_depth, " mm"));
+echo(str("Pocket clearance per side: ", pocket_clearance, " mm"));
+
+// Check if watch fits
+assert(pocket_width > watch_width, "ERROR: Pocket too narrow for watch!");
+assert(pocket_height > watch_height, "ERROR: Pocket too short for watch!");
+assert(pocket_depth >= watch_depth, "ERROR: Pocket too shallow for watch!");
+
+// Check wall thickness minimums (for 3D printing)
+min_wall = 1.2;  // Minimum for FDM printing
+assert(wall_front >= min_wall, "WARNING: Front wall too thin for FDM!");
+assert(wall_side >= min_wall, "WARNING: Side walls too thin for FDM!");
+assert(wall_back >= min_wall, "WARNING: Back plate too thin for FDM!");
+
+echo("=== ALL CHECKS PASSED ===");
 
 // ============================================
 // MODULES
