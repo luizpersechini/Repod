@@ -26,7 +26,7 @@ watch_depth = 11.4;       // mm
 case_height = 75.0;       // mm - overall height
 case_width = 45.0;        // mm - overall width
 case_depth = 15.0;        // mm - overall depth/thickness
-case_corner_radius = 4.0; // mm - corner rounding
+case_corner_radius = 6.0; // mm - corner rounding (larger for modern look)
 
 // --- Wall Thickness ---
 wall_front = 1.5;         // mm - front face thickness
@@ -45,16 +45,15 @@ pocket_width = watch_width + (pocket_clearance * 2);
 pocket_depth = watch_depth + 1.0;  // Extra for gasket
 
 // --- Display Window ---
-display_width = 24.0;     // mm - visible display area width
-display_height = 28.0;    // mm - visible display area height
-display_corner_radius = 2.0; // mm
-display_offset_y = 16.0;  // mm - from top of case to top of window
+// Modern design with larger display window (no click wheel)
+display_width = 30.0;     // mm - visible display area width (increased)
+display_height = 36.0;    // mm - visible display area height (increased)
+display_corner_radius = 4.0; // mm - larger radius for modern look
+display_offset_y = 12.0;  // mm - from top of case to top of window
 
-// --- Click Wheel (Decorative) ---
-wheel_outer_diameter = 24.0;  // mm
-wheel_inner_diameter = 10.0;  // mm - center button
-wheel_offset_y = 50.0;        // mm - center Y from top of case
-wheel_depth = 0.8;            // mm - engraving depth
+// --- Click Wheel (REMOVED - using touchscreen instead) ---
+// The modern design removes the decorative click wheel
+// for a cleaner, minimal aesthetic
 
 // --- Digital Crown Cutout ---
 crown_diameter = 7.0;     // mm
@@ -209,11 +208,8 @@ module front_shell() {
     difference() {
         case_body();
 
-        // Display window
+        // Display window (larger for modern design)
         display_window();
-
-        // Click wheel engraving
-        click_wheel();
 
         // Crown cutout
         crown_cutout();
